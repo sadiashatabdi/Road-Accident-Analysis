@@ -1,55 +1,50 @@
 # Road Accident Analysis Dashboard
 
-A Power BI dashboard project for analyzing road accident trends, casualty counts, and the factors associated with accidents.
+![Road Accident Analysis Dashboard](dashboard-preview.png)
 
-## Project Overview
+An interactive **Microsoft Power BI** dashboard for exploring road accident casualties and identifying patterns across vehicle type, road type, location, urban/rural area, and light conditions.
 
-This project turns road accident data into an interactive Power BI report focused on:
+## Live Data Source
 
-- Accident and casualty trends
-- Year-over-year changes
-- Monthly casualty patterns
-- Urban and rural accident distribution
-- Lighting and road surface conditions
-- Casualties by road type and vehicle type
-- Accident locations on a map
+The project data is maintained in [Google Sheets](https://docs.google.com/spreadsheets/d/1EnNW5zwl9m-Axt43HEASU863K30LUQZelXb--ERkSNU/edit?usp=sharing).
 
-The repository contains a Power BI template file (`.pbit`) that includes the report layout, data model, and DAX measures.
+## Dashboard Overview
 
-## Dashboard Features
+The dashboard provides a clear summary of current-year accident performance and year-over-year change:
 
-### Key Performance Indicators
+| KPI | Dashboard value | Year-over-year change |
+|---|---:|---:|
+| Total casualties | 195.7K | -11.9% |
+| Total accidents | 144.419K | -11.7% |
+| Fatal casualties | 2.9K | -33.3% |
+| Serious casualties | 27.0K | -16.2% |
+| Slight casualties | 165.8K | -10.6% |
 
-- Current-year casualties
-- Current-year accidents
-- Year-over-year casualty change
-- Year-over-year accident change
+## Visualizations
 
-### Visual Analysis
-
-- **Area chart:** Casualties by month
-- **Donut chart:** Casualties by urban or rural area
-- **Donut chart:** Casualties by light conditions
-- **Bar chart:** Casualties by road type
-- **Map:** Accident locations using latitude and longitude
-- **Additional cards:** Vehicle type and accident-related summaries
+- **Monthly trend:** Compares casualties for 2021 and 2022 by month.
+- **Urban/rural analysis:** 61.95% of casualties occurred in urban areas and 38.05% in rural areas.
+- **Light conditions:** 73.84% occurred in daylight and 26.16% in dark conditions.
+- **Road type:** Highlights casualty levels across single carriageway, dual carriageway, roundabout, one-way street, slip road, and blank road types.
+- **Vehicle type:** Agricultural vehicles (399), bikes (15.6K), buses (6.6K), and cars (155.8K).
+- **Location map:** Displays accident locations across the United Kingdom using latitude and longitude.
 
 ## DAX Measures
 
-The report includes the following calculated measures:
+The report includes calculated measures for current-year and previous-year comparison:
 
-- `CY Casualties` - Casualties in the selected current year
-- `PY Casualties` - Casualties in the previous year
-- `YOY Casualties` - Percentage change in casualties compared with the previous year
-- `CY Accident` - Accidents in the selected current year
-- `PY Accident` - Accidents in the previous year
-- `YOY Accident` - Percentage change in accidents compared with the previous year
+- `CY Casualties`
+- `PY Casualties`
+- `YOY Casualties`
+- `CY Accident`
+- `PY Accident`
+- `YOY Accident`
 
-A calendar table is used with date-based DAX calculations for year-to-date and same-period-last-year analysis.
+A calendar table supports date filtering and year-over-year analysis.
 
 ## Data Fields
 
-The main data table contains fields such as:
+The source dataset includes:
 
 - Accident index and accident date
 - Accident severity
@@ -67,40 +62,39 @@ The main data table contains fields such as:
 ## Getting Started
 
 1. Download `Road Accident Analysis.pbit` from this repository.
-2. Open the file in **Microsoft Power BI Desktop**.
-3. When prompted, provide or update the source Excel data file.
-4. If the original local file path is unavailable, update the Power Query source for `Sheet1`.
-5. Select **Close & Apply**, then refresh the report.
+2. Open the template in **Microsoft Power BI Desktop**.
+3. Connect the report to the [Google Sheet](https://docs.google.com/spreadsheets/d/1EnNW5zwl9m-Axt43HEASU863K30LUQZelXb--ERkSNU/edit?usp=sharing), or update the existing Power Query source.
+4. Select **Close & Apply** to refresh the data model.
+5. Use the dashboard filters and visual interactions to explore accident patterns.
 
-The template was configured to read an Excel workbook from `C:\Users\User\Desktop\Road Accident Data.xlsx`. Update this path in Power Query to match the location of your data.
+The original template was configured for a local Excel workbook. Update the `Sheet1` Power Query source if the data source path is no longer available.
 
 ## Tools and Technologies
 
 - Microsoft Power BI
 - Power Query (M)
 - DAX
-- Excel data source
+- Google Sheets
+- Excel-compatible data
 
 ## Repository Files
 
 - `Road Accident Analysis.pbit` - Power BI report template
+- `dashboard-preview.png` - Dashboard screenshot
 - `README.md` - Project documentation
 
-## Use Cases
+## Project Use Cases
 
-This dashboard can support:
-
-- Identifying high-risk road and environmental conditions
-- Comparing accident and casualty trends over time
-- Evaluating urban versus rural accident patterns
-- Reviewing the relationship between vehicle type and casualties
-- Supporting road-safety planning and decision-making
+- Compare casualty and accident trends over time
+- Identify high-risk road and environmental conditions
+- Analyze urban and rural accident patterns
+- Compare casualty distribution by vehicle and road type
+- Support road safety planning and reporting
 
 ## Future Improvements
 
-- Add a source data workbook or data dictionary
-- Include dashboard screenshots
-- Add severity-level trend analysis
 - Publish the report to Power BI Service
-- Add drill-through pages for accident details
-- Create an automated data refresh process
+- Add automatic Google Sheets refresh
+- Add accident severity trend analysis
+- Create drill-through pages for accident-level details
+- Add regional and local-authority comparisons
