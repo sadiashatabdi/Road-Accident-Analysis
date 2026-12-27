@@ -93,8 +93,5 @@ The original template was configured for a local Excel workbook. Update the `She
 
 ## Future Improvements
 
-- Publish the report to Power BI Service
 - Add automatic Google Sheets refresh
-- Add accident severity trend analysis
 - Create drill-through pages for accident-level details
-- Add regional and local-authority comparisons
